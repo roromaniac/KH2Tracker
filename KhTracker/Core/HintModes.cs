@@ -978,19 +978,19 @@ namespace KhTracker
                 //Console.WriteLine("WORLDS ENABLED COUNT = " + data.WorldsEnabled + "\nPROGRESSION HASH = " + data.ProgressionHash);
 
                 //set the seed of math.random with progressionhash
-                Random random = new Random(data.convertedSeedHash);
-                //Console.WriteLine("RNG TEST = " + random.Next(data.WorldsEnabled));
+                //Random random = new Random(data.convertedSeedHash);
+                ////Console.WriteLine("RNG TEST = " + random.Next(data.WorldsEnabled));
 
-                //shuffle list created from shananas function change
-                int nextIndex = 0;
-                string tempTuple;
-                for (int i = 0; i < data.HintRevealOrder.Count; i++)
-                {
-                    nextIndex = random.Next(data.HintRevealOrder.Count);
-                    tempTuple = data.HintRevealOrder[nextIndex];
-                    data.HintRevealOrder[nextIndex] = data.HintRevealOrder[i];
-                    data.HintRevealOrder[i] = tempTuple;
-                }
+                ////shuffle list created from shananas function change
+                //int nextIndex = 0;
+                //string tempTuple;
+                //for (int i = 0; i < data.HintRevealOrder.Count; i++)
+                //{
+                //    nextIndex = random.Next(data.HintRevealOrder.Count);
+                //    tempTuple = data.HintRevealOrder[nextIndex];
+                //    data.HintRevealOrder[nextIndex] = data.HintRevealOrder[i];
+                //    data.HintRevealOrder[i] = tempTuple;
+                //}
 
                 //Console.WriteLine("~~~~~~~~~~~~~~~~~");
                 //foreach (string name in data.HintRevealOrder)
@@ -1010,19 +1010,19 @@ namespace KhTracker
                 //Console.WriteLine("WORLDS ENABLED COUNT = " + data.WorldsEnabled + "\nPROGRESSION HASH = " + data.ProgressionHash);
 
                 //set the seed of math.random with progressionhash
-                Random random = new Random(data.convertedSeedHash);
-                //Console.WriteLine("RNG TEST = " + random.Next(data.WorldsEnabled));
+                //Random random = new Random(data.convertedSeedHash);
+                ////Console.WriteLine("RNG TEST = " + random.Next(data.WorldsEnabled));
 
-                //shuffle already created list from Options
-                string temp = "";
-                int tempIndex = 0;
-                for (int i = 0; i < data.HintRevealOrder.Count; i++)
-                {
-                    tempIndex = random.Next(data.HintRevealOrder.Count);
-                    temp = data.HintRevealOrder[i];
-                    data.HintRevealOrder[i] = data.HintRevealOrder[tempIndex];
-                    data.HintRevealOrder[tempIndex] = temp;
-                }
+                ////shuffle already created list from Options
+                //string temp = "";
+                //int tempIndex = 0;
+                //for (int i = 0; i < data.HintRevealOrder.Count; i++)
+                //{
+                //    tempIndex = random.Next(data.HintRevealOrder.Count);
+                //    temp = data.HintRevealOrder[i];
+                //    data.HintRevealOrder[i] = data.HintRevealOrder[tempIndex];
+                //    data.HintRevealOrder[tempIndex] = temp;
+                //}
 
                 //set progression points display
                 data.ProgressionPoints = 0;

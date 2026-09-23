@@ -354,9 +354,11 @@ namespace KhTracker
                         break;
                     //worlds
                     case "Level1Mode":
-                    case "Level":
                         SoraHeartToggle(false);
+                        break;
+                    case "Level":
                         SoraLevel01Toggle(true);
+                        SoraHeartToggle(false);
                         //AbilitiesToggle(true);
                         Setting_Level_01.Width = new GridLength(1.5, GridUnitType.Star);
                         SpacerValue--;
@@ -366,29 +368,29 @@ namespace KhTracker
                         //AbilitiesToggle(true);
                         Setting_Level_50.Width = new GridLength(1.5, GridUnitType.Star);
                         SpacerValue--;
-                        data.HintRevealOrder.Add("SorasHeart");
+                        //data.HintRevealOrder.Add("SorasHeart");
                         break;
                     case "ExcludeFrom99":
                         SoraLevel99Toggle(true);
                         //AbilitiesToggle(true);
                         Setting_Level_99.Width = new GridLength(1.5, GridUnitType.Star);
                         SpacerValue--;
-                        data.HintRevealOrder.Add("SorasHeart");
+                        //data.HintRevealOrder.Add("SorasHeart");
                         break;
                     case "Simulated Twilight Town":
                         SimulatedToggle(true);
                         data.enabledWorlds.Add("STT");
-                        data.HintRevealOrder.Add("SimulatedTwilightTown");
+                        //data.HintRevealOrder.Add("SimulatedTwilightTown");
                         break;
                     case "Hundred Acre Wood":
                         HundredAcreWoodToggle(true);
                         data.enabledWorlds.Add("HundredAcreWood");
-                        data.HintRevealOrder.Add("HundredAcreWood");
+                        //data.HintRevealOrder.Add("HundredAcreWood");
                         break;
                     case "Atlantica":
                         AtlanticaToggle(true);
                         data.enabledWorlds.Add("Atlantica");
-                        data.HintRevealOrder.Add("Atlantica");
+                        //data.HintRevealOrder.Add("Atlantica");
                         break;
                     case "Puzzle":
                         PuzzleToggle(true);
@@ -404,67 +406,67 @@ namespace KhTracker
                         break;
                     case "Form Levels":
                         DrivesToggle(true);
-                        data.HintRevealOrder.Add("DriveForms");
+                        //data.HintRevealOrder.Add("DriveForms");
                         break;
                     case "Land of Dragons":
                         LandofDragonsToggle(true);
                         data.enabledWorlds.Add("LoD");
-                        data.HintRevealOrder.Add("LandofDragons");
+                        //data.HintRevealOrder.Add("LandofDragons");
                         break;
                     case "Beast's Castle":
                         BeastCastleToggle(true);
                         data.enabledWorlds.Add("BC");
-                        data.HintRevealOrder.Add("BeastsCastle");
+                        //data.HintRevealOrder.Add("BeastsCastle");
                         break;
                     case "Hollow Bastion":
                         HollowBastionToggle(true);
                         data.enabledWorlds.Add("HB");
-                        data.HintRevealOrder.Add("HollowBastion");
+                        //data.HintRevealOrder.Add("HollowBastion");
                         break;
                     case "Twilight Town":
                         TwilightTownToggle(true);
                         data.enabledWorlds.Add("TT");
-                        data.HintRevealOrder.Add("TwilightTown");
+                        //data.HintRevealOrder.Add("TwilightTown");
                         break;
                     case "The World That Never Was":
                         TWTNWToggle(true);
                         data.enabledWorlds.Add("TWTNW");
-                        data.HintRevealOrder.Add("TWTNW");
+                        //data.HintRevealOrder.Add("TWTNW");
                         break;
                     case "Space Paranoids":
                         SpaceParanoidsToggle(true);
                         data.enabledWorlds.Add("SP");
-                        data.HintRevealOrder.Add("SpaceParanoids");
+                        //data.HintRevealOrder.Add("SpaceParanoids");
                         break;
                     case "Port Royal":
                         PortRoyalToggle(true);
                         data.enabledWorlds.Add("PR");
-                        data.HintRevealOrder.Add("PortRoyal");
+                        //data.HintRevealOrder.Add("PortRoyal");
                         break;
                     case "Olympus Coliseum":
                         OlympusToggle(true);
                         data.enabledWorlds.Add("OC");
-                        data.HintRevealOrder.Add("OlympusColiseum");
+                        //data.HintRevealOrder.Add("OlympusColiseum");
                         break;
                     case "Agrabah":
                         AgrabahToggle(true);
                         data.enabledWorlds.Add("AG");
-                        data.HintRevealOrder.Add("Agrabah");
+                        //data.HintRevealOrder.Add("Agrabah");
                         break;
                     case "Halloween Town":
                         HalloweenTownToggle(true);
                         data.enabledWorlds.Add("HT");
-                        data.HintRevealOrder.Add("HalloweenTown");
+                        //data.HintRevealOrder.Add("HalloweenTown");
                         break;
                     case "Pride Lands":
                         PrideLandsToggle(true);
                         data.enabledWorlds.Add("PL");
-                        data.HintRevealOrder.Add("PrideLands");
+                        //data.HintRevealOrder.Add("PrideLands");
                         break;
                     case "Disney Castle / Timeless River":
                         DisneyCastleToggle(true);
                         data.enabledWorlds.Add("DC");
-                        data.HintRevealOrder.Add("DisneyCastle");
+                        //data.HintRevealOrder.Add("DisneyCastle");
                         break;
                     //settings
                     case "better_stt":
@@ -541,6 +543,9 @@ namespace KhTracker
         {
             displays.Add("Progression");
 
+            data.HintRevealOrder = JsonSerializer.Deserialize<List<string>>(hintObject["world_order"].ToString())
+                .Select(world => Codes.ConvertSeedGenName(world)).ToList();
+       
             var progressionSettings = JsonSerializer.Deserialize<Dictionary<string, List<int>>>(hintObject["ProgressionSettings"].ToString());
 
             if (data.progressionType == "Disabled")
