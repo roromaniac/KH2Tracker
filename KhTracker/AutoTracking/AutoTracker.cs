@@ -1137,6 +1137,7 @@ namespace KhTracker
                 HighlightWorld(world);
                 UpdateStatValues();
                 UpdateWorldProgress(world, false, null);
+                AwardStarryHillFromPopup();
                 UpdateFormProgression();
                 DeathCheck();
                 LevelsProgressionBonus();
@@ -2664,10 +2665,9 @@ namespace KhTracker
                                 newProg = 5;
                             break;
                         case 1:
-                            // Starry Hill Orichalcum+ save flag (CheckEveryCheck Sys3 popup); avoids counting a failed Hunny Pot.
-                            // Allow when replaying tracker Events (usingSave) so load still restores progression.
-                            if (wID1 == 52 && wCom == 1
-                                && (usingSave || (memory != null && new BitArray(memory.ReadMemory((save + 0x1DB5) + ADDRESS_OFFSET, 1))[5])))
+                            // Live tracking awards this from the prize flag in AwardStarryHillFromPopup.
+                            // Replay still counts a logged clear so loading a tracker file restores the icon.
+                            if (usingSave && wID1 == 52 && wCom == 1 && curProg < 6)
                                 newProg = 6;
                             break;
                         default:
@@ -3184,9 +3184,11 @@ namespace KhTracker
             }
 
             bool oneHourWarping = (wName == "TwilightTown" && wID1 == 213);
+            // The honey pot uses this event before the prize is saved. Logging it here would skip the popup.
+            bool starryHillEvent = wName == "HundredAcreWood" && wRoom == 1 && wID1 == 52;
 
             // update shotgun icons when cutscene skipper is being used
-            if (curProg == 0 && newProg == 99 && wName != "Atlantica" & !oneHourWarping)
+            if (curProg == 0 && newProg == 99 && wName != "Atlantica" & !oneHourWarping && !starryHillEvent)
             {
                 newProg = 1;
                 data.WorldsData[wName].progress = newProg;
@@ -4460,6 +4462,44 @@ namespace KhTracker
             {
                 return false;
             }
+        }
+
+        // Starry Hill popup (Yeet the Bear). The honey pot event ends before this bit is saved,
+        // so check the prize flag every tick instead of only while event 52 is still active.
+        private bool StarryHillPrizeCollected()
+        {
+            if (memory == null)
+                return false;
+
+            return new BitArray(memory.ReadMemory((save + 0x1DB5) + ADDRESS_OFFSET, 1))[5];
+        }
+
+        private void AwardStarryHillFromPopup()
+        {
+            const string worldName = "HundredAcreWood";
+            if (!data.WorldsData.ContainsKey(worldName) || data.WorldsData[worldName].progress >= 6)
+                return;
+            if (!StarryHillPrizeCollected())
+                return;
+
+            int newProg = 6;
+            ContentControl progressionM = data.WorldsData[worldName].progression;
+            bool OldToggled = Properties.Settings.Default.OldProg;
+            bool CustomToggled = Properties.Settings.Default.CustomIcons;
+            string Prog = "Min-";
+            if (OldToggled)
+                Prog = "Old-";
+            if (CustomProgFound && CustomToggled)
+                Prog = "Cus-";
+
+            UpdateSupportingTrackers(data.ProgressKeys[worldName][newProg]);
+            UpdateObjectiveTracker(data.ProgressKeys[worldName][newProg]);
+            if (data.UsingProgressionHints)
+                UpdateProgressionPoints(worldName, newProg);
+
+            progressionM.SetResourceReference(ContentProperty, Prog + data.ProgressKeys[worldName][newProg]);
+            data.WorldsData[worldName].progress = newProg;
+            data.WorldsData[worldName].progression.ToolTip = data.ProgressKeys[worldName + "Desc"][newProg];
         }
 
         //progression hints - compare last saved progression point
