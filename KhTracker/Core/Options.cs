@@ -543,8 +543,11 @@ namespace KhTracker
         {
             displays.Add("Progression");
 
-            data.HintRevealOrder = JsonSerializer.Deserialize<List<string>>(hintObject["world_order"].ToString())
-                .Select(world => Codes.ConvertSeedGenName(world)).ToList();
+            if (hintObject.ContainsKey("world_order"))
+            {
+                data.HintRevealOrder = JsonSerializer.Deserialize<List<string>>(hintObject["world_order"].ToString())
+                    .Select(world => Codes.ConvertSeedGenName(world)).ToList();
+            }
        
             var progressionSettings = JsonSerializer.Deserialize<Dictionary<string, List<int>>>(hintObject["ProgressionSettings"].ToString());
 
