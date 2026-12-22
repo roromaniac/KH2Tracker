@@ -1399,6 +1399,7 @@
     <Resource Include="Images\Checks\Min\form_master.png" />
     <Resource Include="Images\Checks\Min\form_valor.png" />
     <Resource Include="Images\Checks\Min\form_wisdom.png" />
+    <Resource Include="Images\Checks\Min\Lock_AllUnlocks.png" />
     <Resource Include="Images\Checks\Min\lock_ancestorsword.png" />
     <Resource Include="Images\Checks\Min\lock_battlefieldsofwar.png" />
     <Resource Include="Images\Checks\Min\lock_beastclaw.png" />

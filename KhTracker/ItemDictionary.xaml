@@ -131,6 +131,55 @@
     <Image x:Key="Min-IceCream1"		Source="Images\Checks\Min\Lock_IceCream.png"                   x:Shared="false"/>
     <Image x:Key="Min-IceCream2"		Source="Images\Checks\Min\Lock_IceCream.png"                   x:Shared="false"/>
     <Image x:Key="Min-IceCream3"		Source="Images\Checks\Min\Lock_IceCream.png"                   x:Shared="false"/>
+    <!-- This can likely be super consolidated, I was just trying random stuff until I got something reasonable. -->
+    <Grid x:Key="Min-AllVisitsUnlocked1" x:Shared="false">
+        <Image Source="Images\Checks\Min\Lock_AllUnlocks.png" Stretch="Uniform"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.8*"/>
+                <ColumnDefinition Width="1.2*"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Grid.Row="1" Grid.Column="1" Margin="0,0,1,0">
+                <local:OutlinedTextBlock Text="1"
+                                        Width="14"
+                                        Height="16"
+                                        FontFamily="{StaticResource Gummi}"
+                                        FontSize="12"
+                                        StrokeThickness="4"
+                                        Fill="White"
+                                        Stroke="Black"/>
+            </Viewbox>
+        </Grid>
+    </Grid>
+    <Grid x:Key="Min-AllVisitsUnlocked2" x:Shared="false">
+        <Image Source="Images\Checks\Min\Lock_AllUnlocks.png" Stretch="Uniform"/>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.8*"/>
+                <ColumnDefinition Width="1.2*"/>
+            </Grid.ColumnDefinitions>
+            <Viewbox Grid.Row="1" Grid.Column="1" Margin="0,0,1,0">
+                <local:OutlinedTextBlock Text="2"
+                                        Width="14"
+                                        Height="16"
+                                        FontFamily="{StaticResource Gummi}"
+                                        FontSize="12"
+                                        StrokeThickness="4"
+                                        Fill="White"
+                                        Stroke="Black"/>
+            </Viewbox>
+        </Grid>
+    </Grid>
+    <!--<Image x:Key="Min-AllVisitsUnlocked1" Source="Images\Checks\Min\Lock_AllUnlocks.png" x:Shared="false"/>
+    <Image x:Key="Min-AllVisitsUnlocked2" Source="Images\Checks\Min\Lock_AllUnlocks.png" x:Shared="false"/>-->
 
     <!-- Extra -->
     <Image x:Key="Min-HadesCup"		    Source="Images\Checks\Min\Aux_hades_cup.png"                   x:Shared="false"/>

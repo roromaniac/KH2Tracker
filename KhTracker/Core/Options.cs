@@ -971,6 +971,12 @@ namespace KhTracker
                         {
                             WorldGrid grid = FindName(world.Key + "Grid") as WorldGrid;
                             Item importantCheck = FindName(item) as Item;
+                            // Combined unlock icons are rebuilt from the real visit checks
+                            if (item.StartsWith("AllVisitsUnlocked"))
+                            {
+                                grid.LoadCollapsedVisitUnlocks(item.EndsWith("2") ? 2 : 1);
+                                continue;
+                            }
                             if (grid.ReportHandler(importantCheck))
                             {
                                 //add items, skip ghosts. ghosts are always added by reports anyway
@@ -1847,6 +1853,9 @@ namespace KhTracker
             }
             data.selected = null;
 
+            // put collapsed GoA visit unlocks back on the grid so they can return to the pool
+            data.WorldsData["GoA"].worldGrid.RestoreCollapsedVisitUnlocks();
+
             //return items to itempool
             foreach (WorldData worldData in data.WorldsData.Values.ToList())
             {
@@ -1881,6 +1890,12 @@ namespace KhTracker
                     }
                 }
             }
+
+            // Combined unlock icons go back to the visit pool, but stay hidden there
+            if (data.Items.ContainsKey("AllVisitsUnlocked1"))
+                data.Items["AllVisitsUnlocked1"].Item1.Visibility = Visibility.Collapsed;
+            if (data.Items.ContainsKey("AllVisitsUnlocked2"))
+                data.Items["AllVisitsUnlocked2"].Item1.Visibility = Visibility.Collapsed;
 
             // Reset 1st column row heights
             RowDefinitionCollection rows1 = ((data.WorldsData["SorasHeart"].worldGrid.Parent as Grid).Parent as Grid).RowDefinitions;

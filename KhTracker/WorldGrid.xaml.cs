@@ -101,6 +101,8 @@ namespace KhTracker
 
         private int worldRowSize = 7;
 
+        private List<Item> collapsedVisitUnlocks = new List<Item>();
+
         public WorldGrid()
         {
             InitializeComponent();
@@ -245,6 +247,13 @@ namespace KhTracker
                     window.UpdatePointScore(TableReturn(button.Name) * addRemove);
                 }
             }
+
+            // collapse starting visit unlocks after a real add
+            if (worldName == "GoA" && add)
+            {
+                CollapseGoAVisitUnlocks(1);
+                CollapseGoAVisitUnlocks(2);
+            }
         }
 
         private void Item_Drop(Object sender, DragEventArgs e)
@@ -255,6 +264,102 @@ namespace KhTracker
 
                 if (ReportHandler(item))
                     Add_Item(item);
+            }
+        }        
+
+        private void CollapseGoAVisitUnlocks(int visit = 1)
+        {
+            // sketches is only first visit
+            List<string> visitUnlockNames = new List<string> {
+                "AuronWep", "MulanWep", "BeastWep", "JackWep", "SimbaWep",
+                "SparrowWep", "AladdinWep", "TronWep", "MembershipCard", "IceCream",
+                "RikuWep", "KingsLetter"
+            };
+            if (visit == 1)
+                visitUnlockNames.Add("Sketches");
+
+            string combinedUnlockName = "AllVisitsUnlocked" + visit;
+            List<Item> unlockItems = new List<Item>();
+
+            // Use each Item's Parent to see if that unlock is currently on this GoA grid
+            foreach (string visitUnlock in visitUnlockNames)
+            {
+                string itemName = visitUnlock == "Sketches" ? "Sketches" : visitUnlock + visit;
+                if (!MainWindow.data.Items.ContainsKey(itemName))
+                    return;
+
+                Item unlockItem = MainWindow.data.Items[itemName].Item1;
+                if (unlockItem.Parent != this)
+                    return;
+
+                unlockItems.Add(unlockItem);
+            }
+
+            // Remove all visit unlocks from the GoA
+            foreach (Item unlockItem in unlockItems)
+            {
+                Children.Remove(unlockItem);
+                collapsedVisitUnlocks.Add(unlockItem);
+            }
+
+            // Move the combined unlock check from the visit pool onto GoA
+            // I DONT UNDERSTAND THIS
+            Item combinedItem = MainWindow.data.Items[combinedUnlockName].Item1;
+            if (combinedItem.Parent != this)
+            {
+                Grid pool = MainWindow.data.Items[combinedUnlockName].Item2;
+                if (combinedItem.Parent == pool)
+                    pool.Children.Remove(combinedItem);
+
+                combinedItem.Visibility = Visibility.Visible;
+                Children.Insert(visit-1, combinedItem);
+
+                // Let the combined icon be returned like any other tracked check
+                combinedItem.MouseDown -= combinedItem.Item_Return;
+                combinedItem.MouseDown += combinedItem.Item_Return;
+            }
+
+            // Recalculate how many rows GoA needs after the swap
+            int gridremainder = 0;
+            if (Children.Count % worldRowSize != 0)
+                gridremainder = 1;
+            Rows = Math.Max((Children.Count / worldRowSize) + gridremainder, 1);
+            double length = 1 + ((Children.Count - 1) / worldRowSize) / 2.0;
+            Grid outerGrid = (Parent as Grid).Parent as Grid;
+            int row = (int)Parent.GetValue(Grid.RowProperty);
+            outerGrid.RowDefinitions[row].Height = new GridLength(length, GridUnitType.Star);
+        }
+
+        // Put collapsed visit unlocks back on GoA so reset can return them to the item pool
+        public void RestoreCollapsedVisitUnlocks()
+        {
+            foreach (Item unlockItem in collapsedVisitUnlocks)
+            {
+                if (unlockItem.Parent == null)
+                    Children.Add(unlockItem);
+            }
+            collapsedVisitUnlocks.Clear();
+        }
+
+        // Used when loading a save that already stored the combined unlock icon
+        public void LoadCollapsedVisitUnlocks(int visit)
+        {
+            List<string> visitUnlockNames = new List<string> {
+                "AuronWep", "MulanWep", "BeastWep", "JackWep", "SimbaWep",
+                "SparrowWep", "AladdinWep", "TronWep", "MembershipCard", "IceCream",
+                "RikuWep", "KingsLetter"
+            };
+            if (visit == 1)
+                visitUnlockNames.Add("Sketches");
+
+            // Re-add the real unlocks; the last one will collapse them into the combined icon
+            foreach (string visitUnlock in visitUnlockNames)
+            {
+                string itemName = visitUnlock == "Sketches" ? "Sketches" : visitUnlock + visit;
+                Item unlockItem = MainWindow.data.Items[itemName].Item1;
+                Grid unlockPool = VisualTreeHelper.GetParent(unlockItem) as Grid;
+                if (unlockPool != null && unlockPool.Parent == window.ItemPool)
+                    Add_Item(unlockItem);
             }
         }
 

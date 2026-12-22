@@ -802,7 +802,7 @@ namespace KhTracker
             //adjust point score based on bonus and form levels
             //do this after setting new PointTotal value to avoid score
             //increasing forever when adding/removing items
-            if (aTimer != null)
+            if (aTimer != null && data.ScoreMode)
             {
                 int BonusTotal = stats.BonusLevel * data.PointsDatanew["bonus"];
                 int Valorlv = (valor.VisualLevel - 1) * data.PointsDatanew["formlv"];

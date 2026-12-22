@@ -12,7 +12,7 @@
         LocationChanged="Window_LocationChanged"
         SizeChanged="Window_SizeChanged"
         AllowDrop="True" Drop="DropFile"
-        Title="KH2 Tracker 2.7.3" Height="1000" Width="600" Background="#303030"
+        Title="KH2 Tracker 2.7.4" Height="1000" Width="600" Background="#303030"
         MinHeight="440" MinWidth="300">
 
     <Window.Resources>
@@ -2748,31 +2748,31 @@
                         </local:OutlinedTextBlock>
                     </Viewbox>
 
-                    <local:Item x:Name="Fire1"        Content="{DynamicResource Min-Fire1}"         Grid.Column="1"  ToolTip="Fire Element"/>
-                    <local:Item x:Name="Fire2"        Content="{DynamicResource Min-Fire2}"         Grid.Column="1"  ToolTip="Fire Element"/>
                     <local:Item x:Name="Fire3"        Content="{DynamicResource Min-Fire3}"         Grid.Column="1"  ToolTip="Fire Element"/>
-                    <local:Item x:Name="Blizzard1"    Content="{DynamicResource Min-Blizzard1}"     Grid.Column="4"  ToolTip="Blizzard Element"/>
-                    <local:Item x:Name="Blizzard2"    Content="{DynamicResource Min-Blizzard2}"     Grid.Column="4"  ToolTip="Blizzard Element"/>
+                    <local:Item x:Name="Fire2"        Content="{DynamicResource Min-Fire2}"         Grid.Column="1"  ToolTip="Fire Element"/>
+                    <local:Item x:Name="Fire1"        Content="{DynamicResource Min-Fire1}"         Grid.Column="1"  ToolTip="Fire Element"/>
                     <local:Item x:Name="Blizzard3"    Content="{DynamicResource Min-Blizzard3}"     Grid.Column="4"  ToolTip="Blizzard Element"/>
-                    <local:Item x:Name="Thunder1"     Content="{DynamicResource Min-Thunder1}"      Grid.Column="7"  ToolTip="Thunder Element"/>
-                    <local:Item x:Name="Thunder2"     Content="{DynamicResource Min-Thunder2}"      Grid.Column="7"  ToolTip="Thunder Element"/>
+                    <local:Item x:Name="Blizzard2"    Content="{DynamicResource Min-Blizzard2}"     Grid.Column="4"  ToolTip="Blizzard Element"/>
+                    <local:Item x:Name="Blizzard1"    Content="{DynamicResource Min-Blizzard1}"     Grid.Column="4"  ToolTip="Blizzard Element"/>
                     <local:Item x:Name="Thunder3"     Content="{DynamicResource Min-Thunder3}"      Grid.Column="7"  ToolTip="Thunder Element"/>
-                    <local:Item x:Name="Cure1"        Content="{DynamicResource Min-Cure1}"         Grid.Column="10" ToolTip="Cure Element"/>
-                    <local:Item x:Name="Cure2"        Content="{DynamicResource Min-Cure2}"         Grid.Column="10" ToolTip="Cure Element"/>
+                    <local:Item x:Name="Thunder2"     Content="{DynamicResource Min-Thunder2}"      Grid.Column="7"  ToolTip="Thunder Element"/>
+                    <local:Item x:Name="Thunder1"     Content="{DynamicResource Min-Thunder1}"      Grid.Column="7"  ToolTip="Thunder Element"/>
                     <local:Item x:Name="Cure3"        Content="{DynamicResource Min-Cure3}"         Grid.Column="10" ToolTip="Cure Element"/>
-                    <local:Item x:Name="Reflect1"     Content="{DynamicResource Min-Reflect1}"      Grid.Column="13" ToolTip="Reflect Element"/>
-                    <local:Item x:Name="Reflect2"     Content="{DynamicResource Min-Reflect2}"      Grid.Column="13" ToolTip="Reflect Element"/>
+                    <local:Item x:Name="Cure2"        Content="{DynamicResource Min-Cure2}"         Grid.Column="10" ToolTip="Cure Element"/>
+                    <local:Item x:Name="Cure1"        Content="{DynamicResource Min-Cure1}"         Grid.Column="10" ToolTip="Cure Element"/>
                     <local:Item x:Name="Reflect3"     Content="{DynamicResource Min-Reflect3}"      Grid.Column="13" ToolTip="Reflect Element"/>
-                    <local:Item x:Name="Magnet1"      Content="{DynamicResource Min-Magnet1}"       Grid.Column="16" ToolTip="Magnet Element"/>
-                    <local:Item x:Name="Magnet2"      Content="{DynamicResource Min-Magnet2}"       Grid.Column="16" ToolTip="Magnet Element"/>
+                    <local:Item x:Name="Reflect2"     Content="{DynamicResource Min-Reflect2}"      Grid.Column="13" ToolTip="Reflect Element"/>
+                    <local:Item x:Name="Reflect1"     Content="{DynamicResource Min-Reflect1}"      Grid.Column="13" ToolTip="Reflect Element"/>
                     <local:Item x:Name="Magnet3"      Content="{DynamicResource Min-Magnet3}"       Grid.Column="16" ToolTip="Magnet Element"/>
-                    <local:Item x:Name="TornPage1"    Content="{DynamicResource Min-TornPage1}"     Grid.Column="19" ToolTip="Torn Pages"/>
-                    <local:Item x:Name="TornPage2"    Content="{DynamicResource Min-TornPage2}"     Grid.Column="19" ToolTip="Torn Pages"/>
-                    <local:Item x:Name="TornPage3"    Content="{DynamicResource Min-TornPage3}"     Grid.Column="19" ToolTip="Torn Pages"/>
-                    <local:Item x:Name="TornPage4"    Content="{DynamicResource Min-TornPage4}"     Grid.Column="19" ToolTip="Torn Pages"/>
+                    <local:Item x:Name="Magnet2"      Content="{DynamicResource Min-Magnet2}"       Grid.Column="16" ToolTip="Magnet Element"/>
+                    <local:Item x:Name="Magnet1"      Content="{DynamicResource Min-Magnet1}"       Grid.Column="16" ToolTip="Magnet Element"/>
                     <local:Item x:Name="TornPage5"    Content="{DynamicResource Min-TornPage5}"     Grid.Column="19" ToolTip="Torn Pages"/>
-                    <local:Item x:Name="MunnyPouch1"  Content="{DynamicResource Min-MunnyPouch1}"   Grid.Column="22" ToolTip="Munny Pouch"/>
+                    <local:Item x:Name="TornPage4"    Content="{DynamicResource Min-TornPage4}"     Grid.Column="19" ToolTip="Torn Pages"/>
+                    <local:Item x:Name="TornPage3"    Content="{DynamicResource Min-TornPage3}"     Grid.Column="19" ToolTip="Torn Pages"/>
+                    <local:Item x:Name="TornPage2"    Content="{DynamicResource Min-TornPage2}"     Grid.Column="19" ToolTip="Torn Pages"/>
+                    <local:Item x:Name="TornPage1"    Content="{DynamicResource Min-TornPage1}"     Grid.Column="19" ToolTip="Torn Pages"/>
                     <local:Item x:Name="MunnyPouch2"  Content="{DynamicResource Min-MunnyPouch2}"   Grid.Column="22" ToolTip="Munny Pouch"/>
+                    <local:Item x:Name="MunnyPouch1"  Content="{DynamicResource Min-MunnyPouch1}"   Grid.Column="22" ToolTip="Munny Pouch"/>
 
 
                     <!-- silhouettes -->
@@ -3297,22 +3297,22 @@
                         </local:OutlinedTextBlock>
                     </Viewbox>
 
-                    <local:Item x:Name="BeastWep1"   Content="{DynamicResource Min-BeastWep1}"   Grid.Column="1"  ToolTip="Beast's Claw"/>
                     <local:Item x:Name="BeastWep2"   Content="{DynamicResource Min-BeastWep2}"   Grid.Column="1"  ToolTip="Beast's Claw"/>
-                    <local:Item x:Name="JackWep1"    Content="{DynamicResource Min-JackWep1}"    Grid.Column="4"  ToolTip="Bone Fist"/>
+                    <local:Item x:Name="BeastWep1"   Content="{DynamicResource Min-BeastWep1}"   Grid.Column="1"  ToolTip="Beast's Claw"/>
                     <local:Item x:Name="JackWep2"    Content="{DynamicResource Min-JackWep2}"    Grid.Column="4"  ToolTip="Bone Fist"/>
-                    <local:Item x:Name="SimbaWep1"   Content="{DynamicResource Min-SimbaWep1}"   Grid.Column="7"  ToolTip="Proud Fang"/>
+                    <local:Item x:Name="JackWep1"    Content="{DynamicResource Min-JackWep1}"    Grid.Column="4"  ToolTip="Bone Fist"/>
                     <local:Item x:Name="SimbaWep2"   Content="{DynamicResource Min-SimbaWep2}"   Grid.Column="7"  ToolTip="Proud Fang"/>
-                    <local:Item x:Name="AuronWep1"   Content="{DynamicResource Min-AuronWep1}"   Grid.Column="10" ToolTip="Battlefields of War"/>
+                    <local:Item x:Name="SimbaWep1"   Content="{DynamicResource Min-SimbaWep1}"   Grid.Column="7"  ToolTip="Proud Fang"/>
                     <local:Item x:Name="AuronWep2"   Content="{DynamicResource Min-AuronWep2}"   Grid.Column="10" ToolTip="Battlefields of War"/>
-                    <local:Item x:Name="MulanWep1"   Content="{DynamicResource Min-MulanWep1}"   Grid.Column="13" ToolTip="Sword of the Ancestor"/>
+                    <local:Item x:Name="AuronWep1"   Content="{DynamicResource Min-AuronWep1}"   Grid.Column="10" ToolTip="Battlefields of War"/>
                     <local:Item x:Name="MulanWep2"   Content="{DynamicResource Min-MulanWep2}"   Grid.Column="13" ToolTip="Sword of the Ancestor"/>
-                    <local:Item x:Name="SparrowWep1" Content="{DynamicResource Min-SparrowWep1}" Grid.Column="16" ToolTip="Skill and Crossbones"/>
+                    <local:Item x:Name="MulanWep1"   Content="{DynamicResource Min-MulanWep1}"   Grid.Column="13" ToolTip="Sword of the Ancestor"/>
                     <local:Item x:Name="SparrowWep2" Content="{DynamicResource Min-SparrowWep2}" Grid.Column="16" ToolTip="Skill and Crossbones"/>
-                    <local:Item x:Name="AladdinWep1" Content="{DynamicResource Min-AladdinWep1}" Grid.Column="19" ToolTip="Scimitar"/>
+                    <local:Item x:Name="SparrowWep1" Content="{DynamicResource Min-SparrowWep1}" Grid.Column="16" ToolTip="Skill and Crossbones"/>
                     <local:Item x:Name="AladdinWep2" Content="{DynamicResource Min-AladdinWep2}" Grid.Column="19" ToolTip="Scimitar"/>
-                    <local:Item x:Name="TronWep1"    Content="{DynamicResource Min-TronWep1}"    Grid.Column="22" ToolTip="Identity Disk"/>
+                    <local:Item x:Name="AladdinWep1" Content="{DynamicResource Min-AladdinWep1}" Grid.Column="19" ToolTip="Scimitar"/>
                     <local:Item x:Name="TronWep2"    Content="{DynamicResource Min-TronWep2}"    Grid.Column="22" ToolTip="Identity Disk"/>
+                    <local:Item x:Name="TronWep1"    Content="{DynamicResource Min-TronWep1}"    Grid.Column="22" ToolTip="Identity Disk"/>
 
 
                     <!-- silhouettes -->
@@ -3560,19 +3560,21 @@
                     </Viewbox>
 
 
-                    <local:Item x:Name="RikuWep1"           Content="{DynamicResource Min-RikuWep1}"        Grid.Column="2"  ToolTip="Way to the Dawn"/>
                     <local:Item x:Name="RikuWep2"           Content="{DynamicResource Min-RikuWep2}"        Grid.Column="2"  ToolTip="Way to the Dawn"/>
-                    <local:Item x:Name="MembershipCard1"    Content="{DynamicResource Min-MembershipCard1}" Grid.Column="5"  ToolTip="Membership Card"/>
+                    <local:Item x:Name="RikuWep1"           Content="{DynamicResource Min-RikuWep1}"        Grid.Column="2"  ToolTip="Way to the Dawn"/>
                     <local:Item x:Name="MembershipCard2"    Content="{DynamicResource Min-MembershipCard2}" Grid.Column="5"  ToolTip="Membership Card"/>
-                    <local:Item x:Name="KingsLetter1"       Content="{DynamicResource Min-KingsLetter1}"    Grid.Column="8"  ToolTip="Disney Castle Key"/>
+                    <local:Item x:Name="MembershipCard1"    Content="{DynamicResource Min-MembershipCard1}" Grid.Column="5"  ToolTip="Membership Card"/>
                     <local:Item x:Name="KingsLetter2"       Content="{DynamicResource Min-KingsLetter2}"    Grid.Column="8"  ToolTip="Disney Castle Key"/>
-                    <local:Item x:Name="IceCream1"          Content="{DynamicResource Min-IceCream1}"       Grid.Column="11" ToolTip="Ice Cream"/>
-                    <local:Item x:Name="IceCream2"          Content="{DynamicResource Min-IceCream2}"       Grid.Column="11" ToolTip="Ice Cream"/>
+                    <local:Item x:Name="KingsLetter1"       Content="{DynamicResource Min-KingsLetter1}"    Grid.Column="8"  ToolTip="Disney Castle Key"/>
                     <local:Item x:Name="IceCream3"          Content="{DynamicResource Min-IceCream3}"       Grid.Column="11" ToolTip="Ice Cream"/>
+                    <local:Item x:Name="IceCream2"          Content="{DynamicResource Min-IceCream2}"       Grid.Column="11" ToolTip="Ice Cream"/>
+                    <local:Item x:Name="IceCream1"          Content="{DynamicResource Min-IceCream1}"       Grid.Column="11" ToolTip="Ice Cream"/>
                     <local:Item x:Name="Sketches"           Content="{DynamicResource Min-Sketches}"        Grid.Column="14" ToolTip="Namine's Sketches"/>
                     <local:Item x:Name="HadesCup"           Content="{DynamicResource Min-HadesCup}"        Grid.Column="17" ToolTip="Hades Cup Trophy"/>
                     <local:Item x:Name="OlympusStone"       Content="{DynamicResource Min-OlympusStone}"    Grid.Column="20" ToolTip="Olympus Stone"/>
                     <local:Item x:Name="UnknownDisk"        Content="{DynamicResource Min-UnknownDisk}"     Grid.Column="23" ToolTip="Unknown Disk"/>
+                    <local:Item x:Name="AllVisitsUnlocked1" Content="{DynamicResource Min-AllVisitsUnlocked1}" ToolTip="All First Visit Unlocks" Visibility="Collapsed"/>
+                    <local:Item x:Name="AllVisitsUnlocked2" Content="{DynamicResource Min-AllVisitsUnlocked2}" ToolTip="All Second Visit Unlocks" Visibility="Collapsed"/>
 
 
                     <!-- silhouettes -->
@@ -3696,26 +3698,26 @@
                     <local:Item x:Name="Ghost_Report11" 		Content="{DynamicResource Min-Report}"	         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Report12" 		Content="{DynamicResource Min-Report}"	         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Report13" 		Content="{DynamicResource Min-Report}"	         Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Fire1"        	Content="{DynamicResource Min-Fire1}"            Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Fire2"        	Content="{DynamicResource Min-Fire2}"            Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Fire3"        	Content="{DynamicResource Min-Fire3}"            Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Blizzard1"    	Content="{DynamicResource Min-Blizzard1}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Blizzard2"    	Content="{DynamicResource Min-Blizzard2}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Fire2"        	Content="{DynamicResource Min-Fire2}"            Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Fire1"        	Content="{DynamicResource Min-Fire1}"            Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Blizzard3"    	Content="{DynamicResource Min-Blizzard3}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Thunder1"     	Content="{DynamicResource Min-Thunder1}"         Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Thunder2"     	Content="{DynamicResource Min-Thunder2}"         Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Blizzard2"    	Content="{DynamicResource Min-Blizzard2}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Blizzard1"    	Content="{DynamicResource Min-Blizzard1}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Thunder3"     	Content="{DynamicResource Min-Thunder3}"         Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Cure1"        	Content="{DynamicResource Min-Cure1}"            Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Cure2"        	Content="{DynamicResource Min-Cure2}"            Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Thunder2"     	Content="{DynamicResource Min-Thunder2}"         Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Thunder1"     	Content="{DynamicResource Min-Thunder1}"         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Cure3"        	Content="{DynamicResource Min-Cure3}"            Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Cure2"        	Content="{DynamicResource Min-Cure2}"            Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Cure1"        	Content="{DynamicResource Min-Cure1}"            Opacity="0.5"/>
                     <local:Item x:Name="Ghost_HadesCup"     	Content="{DynamicResource Min-HadesCup}"         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_OlympusStone" 	Content="{DynamicResource Min-OlympusStone}"     Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Reflect1" 		Content="{DynamicResource Min-Reflect1}"         Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Reflect2" 		Content="{DynamicResource Min-Reflect2}"         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Reflect3" 		Content="{DynamicResource Min-Reflect3}"         Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Magnet1" 			Content="{DynamicResource Min-Magnet1}"          Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_Magnet2" 			Content="{DynamicResource Min-Magnet2}"          Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Reflect2" 		Content="{DynamicResource Min-Reflect2}"         Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Reflect1" 		Content="{DynamicResource Min-Reflect1}"         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Magnet3" 			Content="{DynamicResource Min-Magnet3}"          Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Magnet2" 			Content="{DynamicResource Min-Magnet2}"          Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_Magnet1" 			Content="{DynamicResource Min-Magnet1}"          Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Valor" 			Content="{DynamicResource Min-Valor}"           Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Wisdom" 			Content="{DynamicResource Min-Wisdom}"          Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Limit" 			Content="{DynamicResource Min-Limit}"           Opacity="0.5"/>
@@ -3725,11 +3727,11 @@
                     <local:Item x:Name="Ghost_OnceMore" 		Content="{DynamicResource Min-OnceMore}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_SecondChance" 	Content="{DynamicResource Min-SecondChance}" 	Opacity="0.5"/>
                     <local:Item x:Name="Ghost_UnknownDisk" 		Content="{DynamicResource Min-UnknownDisk}"   	Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_TornPage1" 		Content="{DynamicResource Min-TornPage1}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_TornPage2" 		Content="{DynamicResource Min-TornPage2}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_TornPage3" 		Content="{DynamicResource Min-TornPage3}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_TornPage4" 		Content="{DynamicResource Min-TornPage4}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_TornPage5" 		Content="{DynamicResource Min-TornPage5}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_TornPage4" 		Content="{DynamicResource Min-TornPage4}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_TornPage3" 		Content="{DynamicResource Min-TornPage3}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_TornPage2" 		Content="{DynamicResource Min-TornPage2}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_TornPage1" 		Content="{DynamicResource Min-TornPage1}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Baseball" 		Content="{DynamicResource Min-Baseball}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Lamp" 			Content="{DynamicResource Min-Lamp}"           Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Ukulele" 			Content="{DynamicResource Min-Ukulele}"          Opacity="0.5"/>
@@ -3749,35 +3751,35 @@
                     <local:Item x:Name="Ghost_MembershipCard" 	Content="{DynamicResource Min-MembershipCard}"  Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Picture" 	        Content="{DynamicResource Min-Picture}"         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_IceCream" 	    Content="{DynamicResource Min-IceCream}"        Opacity="0.5"/-->
-                    <local:Item x:Name="Ghost_MunnyPouch1" 	    Content="{DynamicResource Min-MunnyPouch1}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_MunnyPouch2" 	    Content="{DynamicResource Min-MunnyPouch2}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_MunnyPouch1" 	    Content="{DynamicResource Min-MunnyPouch1}"        Opacity="0.5"/>
 
-                    <local:Item x:Name="Ghost_RikuWep1"             Content="{DynamicResource Min-RikuWep}"         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_RikuWep2"             Content="{DynamicResource Min-RikuWep}"         Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_MembershipCard1"      Content="{DynamicResource Min-MembershipCard}"  Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_RikuWep1"             Content="{DynamicResource Min-RikuWep}"         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_MembershipCard2"      Content="{DynamicResource Min-MembershipCard}"  Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_KingsLetter1"         Content="{DynamicResource Min-KingsLetter}"     Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_MembershipCard1"      Content="{DynamicResource Min-MembershipCard}"  Opacity="0.5"/>
                     <local:Item x:Name="Ghost_KingsLetter2"         Content="{DynamicResource Min-KingsLetter}"     Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_IceCream1"            Content="{DynamicResource Min-IceCream}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_IceCream2"            Content="{DynamicResource Min-IceCream}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_KingsLetter1"         Content="{DynamicResource Min-KingsLetter}"     Opacity="0.5"/>
                     <local:Item x:Name="Ghost_IceCream3"            Content="{DynamicResource Min-IceCream}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_IceCream2"            Content="{DynamicResource Min-IceCream}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_IceCream1"            Content="{DynamicResource Min-IceCream}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_Sketches"             Content="{DynamicResource Min-Sketches}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_BeastWep1"            Content="{DynamicResource Min-BeastWep}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_BeastWep2"            Content="{DynamicResource Min-BeastWep}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_JackWep1"             Content="{DynamicResource Min-JackWep}"         Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_BeastWep1"            Content="{DynamicResource Min-BeastWep}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_JackWep2"             Content="{DynamicResource Min-JackWep}"         Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_SimbaWep1"            Content="{DynamicResource Min-SimbaWep}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_JackWep1"             Content="{DynamicResource Min-JackWep}"         Opacity="0.5"/>
                     <local:Item x:Name="Ghost_SimbaWep2"            Content="{DynamicResource Min-SimbaWep}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_AuronWep1"            Content="{DynamicResource Min-AuronWep}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_SimbaWep1"            Content="{DynamicResource Min-SimbaWep}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_AuronWep2"            Content="{DynamicResource Min-AuronWep}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_MulanWep1"            Content="{DynamicResource Min-MulanWep}"        Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_AuronWep1"            Content="{DynamicResource Min-AuronWep}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_MulanWep2"            Content="{DynamicResource Min-MulanWep}"        Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_SparrowWep1"          Content="{DynamicResource Min-SparrowWep}"      Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_MulanWep1"            Content="{DynamicResource Min-MulanWep}"        Opacity="0.5"/>
                     <local:Item x:Name="Ghost_SparrowWep2"          Content="{DynamicResource Min-SparrowWep}"      Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_AladdinWep1"          Content="{DynamicResource Min-AladdinWep}"      Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_SparrowWep1"          Content="{DynamicResource Min-SparrowWep}"      Opacity="0.5"/>
                     <local:Item x:Name="Ghost_AladdinWep2"          Content="{DynamicResource Min-AladdinWep}"      Opacity="0.5"/>
-                    <local:Item x:Name="Ghost_TronWep1"             Content="{DynamicResource Min-TronWep}"         Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_AladdinWep1"          Content="{DynamicResource Min-AladdinWep}"      Opacity="0.5"/>
                     <local:Item x:Name="Ghost_TronWep2"             Content="{DynamicResource Min-TronWep}"         Opacity="0.5"/>
+                    <local:Item x:Name="Ghost_TronWep1"             Content="{DynamicResource Min-TronWep}"         Opacity="0.5"/>
                     <local:Item  x:Name="Ghost_ChestTT"       Content="{DynamicResource Min-ChestTT}"               Opacity="0.5"/>
                     <local:Item  x:Name="Ghost_ChestSTT"      Content="{DynamicResource Min-ChestSTT}"              Opacity="0.5"/>
                     <local:Item  x:Name="Ghost_ChestHB"       Content="{DynamicResource Min-ChestHB}"               Opacity="0.5"/>

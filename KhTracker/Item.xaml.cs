@@ -213,6 +213,25 @@ namespace KhTracker
                 return;
             }
 
+            // Returning the combined unlock icon puts the real visit checks back on GoA
+            if (this.Name.StartsWith("AllVisitsUnlocked"))
+            {
+                WorldGrid parent = this.Parent as WorldGrid;
+                if (parent != null)
+                {
+                    parent.Handle_WorldGrid(this, false);
+                    parent.Children.Remove(this);
+                    parent.RestoreCollapsedVisitUnlocks();
+                }
+
+                Grid VisitUnlockItemRow = data.Items[this.Name].Item2;
+                this.Visibility = Visibility.Collapsed;
+                this.MouseDown -= Item_Return;
+                if (Parent != VisitUnlockItemRow)
+                    VisitUnlockItemRow.Children.Add(this);
+                return;
+            }
+
             //int index = data.Items.IndexOf(this);
             //Grid ItemRow = data.ItemsGrid[index];
             Grid ItemRow = data.Items[this.Name].Item2;
