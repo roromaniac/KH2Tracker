@@ -252,6 +252,8 @@ namespace KhTracker
             if (worldName == "GoA" && add)
             {
                 CollapseGoAVisitUnlocks(1);
+                // check for one hour unlock combo
+                CollapseGoAVisitUnlocks(1, true);
                 CollapseGoAVisitUnlocks(2);
             }
         }
@@ -267,7 +269,7 @@ namespace KhTracker
             }
         }        
 
-        private void CollapseGoAVisitUnlocks(int visit = 1)
+        private void CollapseGoAVisitUnlocks(int visit = 1, bool oneHourUnlocks = false)
         {
             // sketches is only first visit
             List<string> visitUnlockNames = new List<string> {
@@ -275,24 +277,33 @@ namespace KhTracker
                 "SparrowWep", "AladdinWep", "TronWep", "MembershipCard", "IceCream",
                 "RikuWep", "KingsLetter"
             };
-            if (visit == 1)
+            if (visit == 1 && !oneHourUnlocks)
                 visitUnlockNames.Add("Sketches");
 
             string combinedUnlockName = "AllVisitsUnlocked" + visit;
             List<Item> unlockItems = new List<Item>();
+            List<int> visitList = new List<int> { visit };
 
-            // Use each Item's Parent to see if that unlock is currently on this GoA grid
-            foreach (string visitUnlock in visitUnlockNames)
+            if (oneHourUnlocks)
             {
-                string itemName = visitUnlock == "Sketches" ? "Sketches" : visitUnlock + visit;
-                if (!MainWindow.data.Items.ContainsKey(itemName))
-                    return;
+                visitList.Add(visit == 1 ? 2 : 1);
+                combinedUnlockName = "AllVisitsUnlocked1Hour";
+            }
 
-                Item unlockItem = MainWindow.data.Items[itemName].Item1;
-                if (unlockItem.Parent != this)
-                    return;
+            foreach (int visit_num in visitList) {
+                // Use each Item's Parent to see if that unlock is currently on this GoA grid
+                foreach (string visitUnlock in visitUnlockNames)
+                {
+                    string itemName = visitUnlock == "Sketches" ? "Sketches" : visitUnlock + visit_num;
+                    if (!MainWindow.data.Items.ContainsKey(itemName))
+                        return;
 
-                unlockItems.Add(unlockItem);
+                    Item unlockItem = MainWindow.data.Items[itemName].Item1;
+                    if (unlockItem.Parent != this)
+                        return;
+
+                    unlockItems.Add(unlockItem);
+                }
             }
 
             // Remove all visit unlocks from the GoA
@@ -339,6 +350,16 @@ namespace KhTracker
                     Children.Add(unlockItem);
             }
             collapsedVisitUnlocks.Clear();
+        }
+
+        // Put the hidden visit unlocks back on GoA, then return each one to the item pool
+        public void ReturnCollapsedVisitUnlocksToPool()
+        {
+            List<Item> unlocksToReturn = new List<Item>(collapsedVisitUnlocks);
+            RestoreCollapsedVisitUnlocks();
+
+            foreach (Item unlockItem in unlocksToReturn)
+                unlockItem.HandleItemReturn();
         }
 
         // Used when loading a save that already stored the combined unlock icon

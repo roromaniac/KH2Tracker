@@ -35,17 +35,30 @@ namespace KhTracker
         {
             Rect renderRect;
             ImageSource imageSource;
+            VisualBrush gridBrush;
             public Point CenterOffset;
             public ItemAdorner(Item adornedElement) : base(adornedElement)
             {
                 renderRect = new Rect(adornedElement.DesiredSize);
                 this.IsHitTestVisible = false;
-                imageSource = ((adornedElement).Content as Image).Source;
+                // Normal checks use an Image. The combined unlock icon uses a Grid.
+                Image image = adornedElement.Content as Image;
+                if (image != null)
+                {
+                    imageSource = image.Source;
+                }
+                else
+                {
+                    gridBrush = new VisualBrush(adornedElement.Content as Visual);
+                }
                 CenterOffset = new Point(-renderRect.Width / 2, -renderRect.Height / 2);
             }
             protected override void OnRender(DrawingContext drawingContext)
             {
-                drawingContext.DrawImage(imageSource, renderRect);
+                if (imageSource != null)
+                    drawingContext.DrawImage(imageSource, renderRect);
+                else if (gridBrush != null)
+                    drawingContext.DrawRectangle(gridBrush, null, renderRect);
             }
         }
 
@@ -221,7 +234,7 @@ namespace KhTracker
                 {
                     parent.Handle_WorldGrid(this, false);
                     parent.Children.Remove(this);
-                    parent.RestoreCollapsedVisitUnlocks();
+                    parent.ReturnCollapsedVisitUnlocksToPool();
                 }
 
                 Grid VisitUnlockItemRow = data.Items[this.Name].Item2;

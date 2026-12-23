@@ -3573,8 +3573,10 @@
                     <local:Item x:Name="HadesCup"           Content="{DynamicResource Min-HadesCup}"        Grid.Column="17" ToolTip="Hades Cup Trophy"/>
                     <local:Item x:Name="OlympusStone"       Content="{DynamicResource Min-OlympusStone}"    Grid.Column="20" ToolTip="Olympus Stone"/>
                     <local:Item x:Name="UnknownDisk"        Content="{DynamicResource Min-UnknownDisk}"     Grid.Column="23" ToolTip="Unknown Disk"/>
+                    <!-- Special Unlock Consolidation Items -->
                     <local:Item x:Name="AllVisitsUnlocked1" Content="{DynamicResource Min-AllVisitsUnlocked1}" ToolTip="All First Visit Unlocks" Visibility="Collapsed"/>
                     <local:Item x:Name="AllVisitsUnlocked2" Content="{DynamicResource Min-AllVisitsUnlocked2}" ToolTip="All Second Visit Unlocks" Visibility="Collapsed"/>
+                    <local:Item x:Name="AllVisitsUnlocked1Hour" Content="{DynamicResource Min-AllVisitsUnlocked1Hour}" ToolTip="All 1 Hour Starting Visit Unlocks" Visibility="Collapsed"/>
 
 
                     <!-- silhouettes -->

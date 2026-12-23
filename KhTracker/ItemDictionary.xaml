@@ -131,6 +131,7 @@
     <Image x:Key="Min-IceCream1"		Source="Images\Checks\Min\Lock_IceCream.png"                   x:Shared="false"/>
     <Image x:Key="Min-IceCream2"		Source="Images\Checks\Min\Lock_IceCream.png"                   x:Shared="false"/>
     <Image x:Key="Min-IceCream3"		Source="Images\Checks\Min\Lock_IceCream.png"                   x:Shared="false"/>
+    <!-- Special Unlock Consolidation Items -->
     <!-- This can likely be super consolidated, I was just trying random stuff until I got something reasonable. -->
     <Grid x:Key="Min-AllVisitsUnlocked1" x:Shared="false">
         <Image Source="Images\Checks\Min\Lock_AllUnlocks.png" Stretch="Uniform"/>
@@ -178,8 +179,28 @@
             </Viewbox>
         </Grid>
     </Grid>
-    <!--<Image x:Key="Min-AllVisitsUnlocked1" Source="Images\Checks\Min\Lock_AllUnlocks.png" x:Shared="false"/>
-    <Image x:Key="Min-AllVisitsUnlocked2" Source="Images\Checks\Min\Lock_AllUnlocks.png" x:Shared="false"/>-->
+    <Grid x:Key="Min-AllVisitsUnlocked1Hour" x:Shared="false" ToolTip="Ansem Report 1">
+        <Viewbox Stretch="Uniform">
+            <Grid Width="320" Height="599">
+                <Image Source="Images\Checks\Min\Lock_AllUnlocks.png" Stretch="Fill"/>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*"/>
+                        <RowDefinition Height="5*"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"/>
+                        <ColumnDefinition Width="2.5*"/>
+                    </Grid.ColumnDefinitions>
+                    <Image Grid.Row="1" Grid.Column="1"
+                           Source="Images\System\clock.png"
+                           Stretch="Uniform"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Bottom"/>
+                </Grid>
+            </Grid>
+        </Viewbox>
+    </Grid>
 
     <!-- Extra -->
     <Image x:Key="Min-HadesCup"		    Source="Images\Checks\Min\Aux_hades_cup.png"                   x:Shared="false"/>
