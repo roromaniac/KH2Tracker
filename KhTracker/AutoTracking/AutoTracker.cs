@@ -1137,6 +1137,7 @@ namespace KhTracker
                 HighlightWorld(world);
                 UpdateStatValues();
                 UpdateWorldProgress(world, false, null);
+                UpdateStarryHillProgress();
                 UpdateFormProgression();
                 DeathCheck();
                 LevelsProgressionBonus();
@@ -2666,6 +2667,8 @@ namespace KhTracker
                         case 1:
                             // Starry Hill Orichalcum+ save flag (CheckEveryCheck Sys3 popup); avoids counting a failed Hunny Pot.
                             // Allow when replaying tracker Events (usingSave) so load still restores progression.
+                            // The save flag ensures reward is only collected if Hunny Pot is completed.
+                            // A backup world progress update is made if the cutscene interferes with the IDs and saves being aligned: see UpdateStarryHillProgress().
                             if (wID1 == 52 && wCom == 1
                                 && (usingSave || (memory != null && new BitArray(memory.ReadMemory((save + 0x1DB5) + ADDRESS_OFFSET, 1))[5])))
                                 newProg = 6;
@@ -4298,6 +4301,17 @@ namespace KhTracker
         public int GetUsedPages()
         {
             return data.usedPages;
+        }
+
+        public void UpdateStarryHillProgress()
+        {
+            // Starry Hill reward can arrive after the Hunny Pot cutscene, when event 52 is no longer current.
+            // The save flag stays on once the reward is collected, so use it to award progress.
+            if (data.WorldsData["HundredAcreWood"].progress < 6
+                && new BitArray(memory.ReadMemory((save + 0x1DB5) + ADDRESS_OFFSET, 1))[5])
+            {
+                UpdateWorldProgress(null, true, new Tuple<string, int, int, int, int, int>("HundredAcreWood", 1, 52, 0, 0, 0));
+            }
         }
 
         public void UpdateFormProgression()
