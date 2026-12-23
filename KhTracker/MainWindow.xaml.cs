@@ -153,6 +153,34 @@ namespace KhTracker
             data.VisitLocks.Add(Sketches);
             //data.VisitLocks.Add(Picture);
 
+            data.FirstVisitLocks.Add(AuronWep1);
+            data.FirstVisitLocks.Add(MulanWep1);
+            data.FirstVisitLocks.Add(BeastWep1);
+            data.FirstVisitLocks.Add(JackWep1);
+            data.FirstVisitLocks.Add(SimbaWep1);
+            data.FirstVisitLocks.Add(SparrowWep1);
+            data.FirstVisitLocks.Add(AladdinWep1);
+            data.FirstVisitLocks.Add(TronWep1);
+            data.FirstVisitLocks.Add(MembershipCard1);
+            data.FirstVisitLocks.Add(RikuWep1);
+            data.FirstVisitLocks.Add(KingsLetter1);
+            data.FirstVisitLocks.Add(IceCream1);
+            data.FirstVisitLocks.Add(Sketches);
+
+            data.NonFirstVisitLocks.Add(AuronWep2);
+            data.NonFirstVisitLocks.Add(MulanWep2);
+            data.NonFirstVisitLocks.Add(BeastWep2);
+            data.NonFirstVisitLocks.Add(JackWep2);
+            data.NonFirstVisitLocks.Add(SimbaWep2);
+            data.NonFirstVisitLocks.Add(SparrowWep2);
+            data.NonFirstVisitLocks.Add(AladdinWep2);
+            data.NonFirstVisitLocks.Add(TronWep2);
+            data.NonFirstVisitLocks.Add(MembershipCard2);
+            data.NonFirstVisitLocks.Add(RikuWep2);
+            data.NonFirstVisitLocks.Add(KingsLetter2);
+            data.NonFirstVisitLocks.Add(IceCream2);
+            data.NonFirstVisitLocks.Add(IceCream3);
+
             data.ChestLocks.Add(ChestTT);
             data.ChestLocks.Add(ChestHB);
             data.ChestLocks.Add(ChestAG);

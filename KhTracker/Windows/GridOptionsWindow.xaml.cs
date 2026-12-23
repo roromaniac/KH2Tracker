@@ -538,21 +538,22 @@ namespace KhTracker
                             SubCategoryName = "Reports",
                             Options = new List<Option>
                             {
-                                new Option { Type = OptionType.TextBox, Description = "Max Reports", DefaultValue = (Properties.Settings.Default.GridWindowNumReports).ToString() },
+                                new Option { Type = OptionType.TextBox, Description = "Max Reports", DefaultValue = (_gridWindow.numReports).ToString() },
                             }
                         },
                         new SubCategory {
                             SubCategoryName = "World Chest Locks",
                             Options = new List<Option>
                             {
-                                new Option { Type = OptionType.TextBox, Description = "Max World Chest Locks", DefaultValue = (Properties.Settings.Default.GridWindowNumChestLocks).ToString() },
+                                new Option { Type = OptionType.TextBox, Description = "Max World Chest Locks", DefaultValue = (_gridWindow.numChestLocks).ToString() },
                             }
                         },
                         new SubCategory {
                             SubCategoryName = "Visit Unlocks",
                             Options = new List<Option>
                             {
-                                new Option { Type = OptionType.TextBox, Description = "Max Visit Unlocks", DefaultValue = (Properties.Settings.Default.GridWindowNumUnlocks).ToString() },
+                                new Option { Type = OptionType.TextBox, Description = "Max First Visit Unlocks", DefaultValue = (_gridWindow.numFirstVisitUnlocks).ToString() },
+                                new Option { Type = OptionType.TextBox, Description = "Max Non-First Visit Unlocks", DefaultValue = (_gridWindow.numNonFirstVisitUnlocks).ToString() },
                             }
                         },
                         new SubCategory
@@ -613,9 +614,18 @@ namespace KhTracker
             var option = textBox.DataContext as Option;
             textBox.Text = textBox.Text == "" ? option.DefaultValue : textBox.Text;
             
-            if (option.Description == "Max Visit Unlocks")
+            if (option.Description == "Max First Visit Unlocks")
             {
-                int maxUnlocks = MainWindow.data.VisitLocks.Count;
+                int maxUnlocks = MainWindow.data.FirstVisitLocks.Count;
+                if (int.Parse(textBox.Text) > maxUnlocks)
+                {
+                    textBox.Text = maxUnlocks.ToString();
+                }
+            }
+
+            if (option.Description == "Max Non-First Visit Unlocks")
+            {
+                int maxUnlocks = MainWindow.data.NonFirstVisitLocks.Count;
                 if (int.Parse(textBox.Text) > maxUnlocks)
                 {
                     textBox.Text = maxUnlocks.ToString();
@@ -1171,6 +1181,7 @@ namespace KhTracker
             var randomReports = Enumerable.Range(1, 13).OrderBy(g => Guid.NewGuid()).Take(numReports).ToList();
             foreach (int reportNum in Enumerable.Range(1, 13).ToList())
                 _gridWindow.gridSettings[$"Report{reportNum}"] = randomReports.Contains(reportNum);
+            _gridWindow.numReports = numReports;
             if (overwrite)
                 Properties.Settings.Default.GridWindowNumReports = numReports;
         }
@@ -1180,13 +1191,25 @@ namespace KhTracker
             // update visit unlocks
             // randomize which visit unlocks get included
 
-            List<string> unlockNames = (MainWindow.data.VisitLocks.Select(item => item.Name)).ToList();
-            int numUnlocks = int.Parse(categories.FirstOrDefault(c => c.CategoryName == "Allowed Checks")?.SubCategories.FirstOrDefault(sc => sc.SubCategoryName == "Visit Unlocks")?.Options.FirstOrDefault(o => o.Description == "Max Visit Unlocks")?.DefaultValue);                                                                              	
-            var randomUnlocks = Enumerable.Range(1, unlockNames.Count).OrderBy(g => Guid.NewGuid()).Take(numUnlocks).ToList();                                                                                                                                                                                                                      
-            foreach (int i in Enumerable.Range(1, unlockNames.Count).ToList())                                                                                                                                                                                                                                                                      
-                _gridWindow.gridSettings[unlockNames[i - 1]] = randomUnlocks.Contains(i);
+            List<string> firstVisitUnlockNames = (MainWindow.data.FirstVisitLocks.Select(item => item.Name)).ToList();
+            int numFirstVisitUnlocks = int.Parse(categories.FirstOrDefault(c => c.CategoryName == "Allowed Checks")?.SubCategories.FirstOrDefault(sc => sc.SubCategoryName == "Visit Unlocks")?.Options.FirstOrDefault(o => o.Description == "Max First Visit Unlocks")?.DefaultValue);                                                                              	
+            var randomUnlocks = Enumerable.Range(1, firstVisitUnlockNames.Count).OrderBy(g => Guid.NewGuid()).Take(numFirstVisitUnlocks).ToList();                                                                                                                                                                                                                      
+            foreach (int i in Enumerable.Range(1, firstVisitUnlockNames.Count).ToList())                                                                                                                                                                                                                                                                      
+                _gridWindow.gridSettings[firstVisitUnlockNames[i - 1]] = randomUnlocks.Contains(i);
+
+            List<string> nonFirstVisitUnlockNames = (MainWindow.data.NonFirstVisitLocks.Select(item => item.Name)).ToList();
+            int numNonFirstVisitUnlocks = int.Parse(categories.FirstOrDefault(c => c.CategoryName == "Allowed Checks")?.SubCategories.FirstOrDefault(sc => sc.SubCategoryName == "Visit Unlocks")?.Options.FirstOrDefault(o => o.Description == "Max Non-First Visit Unlocks")?.DefaultValue);
+            var randomNonFirstVisitUnlocks = Enumerable.Range(1, nonFirstVisitUnlockNames.Count).OrderBy(g => Guid.NewGuid()).Take(numNonFirstVisitUnlocks).ToList();
+            foreach (int i in Enumerable.Range(1, nonFirstVisitUnlockNames.Count).ToList())
+                _gridWindow.gridSettings[nonFirstVisitUnlockNames[i - 1]] = randomNonFirstVisitUnlocks.Contains(i);
+
+            _gridWindow.numFirstVisitUnlocks = numFirstVisitUnlocks;
+            _gridWindow.numNonFirstVisitUnlocks = numNonFirstVisitUnlocks;
             if (overwrite)
-                Properties.Settings.Default.GridWindowNumUnlocks = numUnlocks;
+            {
+                Properties.Settings.Default.GridWindowNumFirstVisitUnlocks = numFirstVisitUnlocks;
+                Properties.Settings.Default.GridWindowNumNonFirstVisitUnlocks = numNonFirstVisitUnlocks;
+            }
         }
 
         private void UpdateWorldChestLocks(bool overwrite) 
@@ -1198,6 +1221,7 @@ namespace KhTracker
             var randomChestLocks = Enumerable.Range(1, worldChestLockNames.Count).OrderBy(g => Guid.NewGuid()).Take(numChestLocks).ToList();
             foreach (int i in Enumerable.Range(1, worldChestLockNames.Count).ToList())
                 _gridWindow.gridSettings[worldChestLockNames[i - 1]] = randomChestLocks.Contains(i);
+            _gridWindow.numChestLocks = numChestLocks;
             if (overwrite)
                 Properties.Settings.Default.GridWindowNumChestLocks = numChestLocks;
         }
@@ -1276,6 +1300,10 @@ namespace KhTracker
                     _gridWindow.battleshipRandomCount,
                     _gridWindow.coloredHints,
                     _gridWindow.coloredHintsDistance,
+                    _gridWindow.numReports,
+                    _gridWindow.numFirstVisitUnlocks,
+                    _gridWindow.numNonFirstVisitUnlocks,
+                    _gridWindow.numChestLocks,
                 };
 
                 var jsonString = JsonSerializer.Serialize(combinedSettings);
@@ -1301,6 +1329,8 @@ namespace KhTracker
         {
             this.Close();
             UpdateGridSettings(_data, _gridWindow.SavePreviousGridSettingsOption.IsChecked);
+            // the submitted options become the clean snapshot that seed loads restore
+            _gridWindow.gridSettingsRaw = _gridWindow.DownloadCardSetting();
             // generate new grid
             _gridWindow.grid.Children.Clear();
             _gridWindow.GenerateGrid(newNumRows, newNumColumns);

@@ -117,6 +117,11 @@ namespace KhTracker
         public int coloredHintsDistance = 1;
         public List<Color> coloredHintsColors;
         public string gridSettingsRaw;
+        // how many reports / visit unlocks / chest locks get randomly picked for the card
+        public int numReports;
+        public int numFirstVisitUnlocks;
+        public int numNonFirstVisitUnlocks;
+        public int numChestLocks;
 
         public GridWindow(Data dataIn)
         {
@@ -137,6 +142,11 @@ namespace KhTracker
 
             numRows = Properties.Settings.Default.GridWindowRows;
             numColumns = Properties.Settings.Default.GridWindowColumns;
+
+            numReports = Properties.Settings.Default.GridWindowNumReports;
+            numFirstVisitUnlocks = Properties.Settings.Default.GridWindowNumFirstVisitUnlocks;
+            numNonFirstVisitUnlocks = Properties.Settings.Default.GridWindowNumNonFirstVisitUnlocks;
+            numChestLocks = Properties.Settings.Default.GridWindowNumChestLocks;
 
             bingoLogic = Properties.Settings.Default.GridBingoLogic;
             battleshipLogic = Properties.Settings.Default.GridBattleshipLogic;
@@ -169,6 +179,8 @@ namespace KhTracker
             gridOptionsWindow = new GridOptionsWindow(this, data);
             colorPickerWindow = new ColorPickerWindow(this, currentColors);
 
+            // snapshot the clean settings so seed loads can restore them before generating
+            gridSettingsRaw = DownloadCardSetting();
             GenerateGrid(numRows, numColumns);
             //Item.UpdateTotal += new Item.TotalHandler(UpdateTotal);
 
@@ -237,6 +249,10 @@ namespace KhTracker
                 numRows,
                 seedName,
                 shipSizes,
+                numReports,
+                numFirstVisitUnlocks,
+                numNonFirstVisitUnlocks,
+                numChestLocks,
             };
 
             string jsonString = JsonSerializer.Serialize(combinedSettings);
@@ -257,7 +273,6 @@ namespace KhTracker
                 try
                 {
                     string jsonString = System.IO.File.ReadAllText(openFileDialog.FileName);
-                    gridSettingsRaw = jsonString;
                     UploadCardSetting(jsonString);
                 }
                 catch (JsonException)
@@ -270,9 +285,28 @@ namespace KhTracker
 
         public void UploadCardSetting(string jsonString, bool userTrigger = true)
         {
+            // remember the clean preset so later seed loads restore it before generating
+            if (userTrigger)
+                gridSettingsRaw = jsonString;
+
+            // counts saved in the preset (older presets won't have them)
+            int? presetNumReports = null;
+            int? presetNumFirstVisitUnlocks = null;
+            int? presetNumNonFirstVisitUnlocks = null;
+            int? presetNumChestLocks = null;
+
             using (JsonDocument doc = JsonDocument.Parse(jsonString))
             {
                 var root = doc.RootElement;
+
+                if (root.TryGetProperty("numReports", out JsonElement numReportsElement))
+                    presetNumReports = numReportsElement.GetInt32();
+                if (root.TryGetProperty("numFirstVisitUnlocks", out JsonElement numFirstVisitUnlocksElement))
+                    presetNumFirstVisitUnlocks = numFirstVisitUnlocksElement.GetInt32();
+                if (root.TryGetProperty("numNonFirstVisitUnlocks", out JsonElement numNonFirstVisitUnlocksElement))
+                    presetNumNonFirstVisitUnlocks = numNonFirstVisitUnlocksElement.GetInt32();
+                if (root.TryGetProperty("numChestLocks", out JsonElement numChestLocksElement))
+                    presetNumChestLocks = numChestLocksElement.GetInt32();
 
                 battleshipLogic = root.TryGetProperty("battleshipLogic", out JsonElement battleshipLogicElement)
                     ? battleshipLogicElement.GetBoolean()
@@ -355,31 +389,18 @@ namespace KhTracker
                 }
             }
 
-            // update number of reports
-            int numReports = 0;
-            for (int i = 1; i <= 13; i++)
-            {
-                if (gridSettings[$"Report{i}"])
-                    numReports++;
-            }
+            // update number of reports (use the preset value, or count the flags for older presets)
+            numReports = presetNumReports ?? Enumerable.Range(1, 13).Count(i => gridSettings[$"Report{i}"]);
 
             // update number of unlocks
-            List<string> unlockNames = (MainWindow.data.VisitLocks.Select(item => item.Name)).ToList();
-            int numUnlocks = 0;
-            foreach (string unlock in unlockNames)
-            {
-                if (gridSettings[unlock])
-                    numUnlocks++;
-            }
+            numFirstVisitUnlocks = presetNumFirstVisitUnlocks
+                ?? MainWindow.data.FirstVisitLocks.Count(item => gridSettings[item.Name]);
+            numNonFirstVisitUnlocks = presetNumNonFirstVisitUnlocks
+                ?? MainWindow.data.NonFirstVisitLocks.Count(item => gridSettings[item.Name]);
 
             // update number of chest locks
-            List<string> worldChestLockNames = (MainWindow.data.ChestLocks.Select(item => item.Name)).ToList();
-            int numChestLocks = 0;
-            foreach (string chestLock in worldChestLockNames)
-            {
-                if (gridSettings[chestLock])
-                    numChestLocks++;
-            }
+            numChestLocks = presetNumChestLocks
+                ?? MainWindow.data.ChestLocks.Count(item => gridSettings[item.Name]);
 
             if (SavePreviousGridSettingsOption.IsChecked)
             {
@@ -395,7 +416,8 @@ namespace KhTracker
                 Properties.Settings.Default.GridMaxShipCount = maxShipCount;
                 Properties.Settings.Default.GridMinShipCount = minShipCount;
                 Properties.Settings.Default.GridWindowNumReports = numReports;
-                Properties.Settings.Default.GridWindowNumUnlocks = numUnlocks;
+                Properties.Settings.Default.GridWindowNumFirstVisitUnlocks = numFirstVisitUnlocks;
+                Properties.Settings.Default.GridWindowNumNonFirstVisitUnlocks = numNonFirstVisitUnlocks;
                 Properties.Settings.Default.GridWindowNumChestLocks = numChestLocks;
             }
             if (userTrigger)
@@ -537,21 +559,23 @@ namespace KhTracker
             Random rng = new Random(seed);
 
             // RE-randomize which reports get included
-            var numReports = Properties.Settings.Default.GridWindowNumReports;
             var randomReports = Enumerable.Range(1, 13).OrderBy(g => rng.Next()).Take(numReports).ToList();
             foreach (int reportNum in Enumerable.Range(1, 13).ToList())
                 gridSettings[$"Report{reportNum}"] = randomReports.Contains(reportNum);
 
             // RE-randomize which visit unlocks get included
-            List<string> unlockNames = (MainWindow.data.VisitLocks.Select(item => item.Name)).ToList();
-            int numUnlocks = Properties.Settings.Default.GridWindowNumUnlocks;
-            var randomUnlocks = Enumerable.Range(1, unlockNames.Count).OrderBy(g => rng.Next()).Take(numUnlocks).ToList();
-            foreach (int i in Enumerable.Range(1, unlockNames.Count).ToList())
-                gridSettings[unlockNames[i - 1]] = randomUnlocks.Contains(i);
+            List<string> firstVisitUnlockNames = (MainWindow.data.FirstVisitLocks.Select(item => item.Name)).ToList();
+            var randomFirstVisitUnlocks = Enumerable.Range(1, firstVisitUnlockNames.Count).OrderBy(g => rng.Next()).Take(numFirstVisitUnlocks).ToList();
+            foreach (int i in Enumerable.Range(1, firstVisitUnlockNames.Count).ToList())
+                gridSettings[firstVisitUnlockNames[i - 1]] = randomFirstVisitUnlocks.Contains(i);
+
+            List<string> nonFirstVisitUnlockNames = (MainWindow.data.NonFirstVisitLocks.Select(item => item.Name)).ToList();
+            var randomNonFirstVisitUnlocks = Enumerable.Range(1, nonFirstVisitUnlockNames.Count).OrderBy(g => rng.Next()).Take(numNonFirstVisitUnlocks).ToList();
+            foreach (int i in Enumerable.Range(1, nonFirstVisitUnlockNames.Count).ToList())
+                gridSettings[nonFirstVisitUnlockNames[i - 1]] = randomNonFirstVisitUnlocks.Contains(i);
 
             // RE-randomize which visit world chest locks get included
             List<string> worldChestLockNames = (MainWindow.data.ChestLocks.Select(item => item.Name)).ToList();
-            int numChestLocks = Properties.Settings.Default.GridWindowNumChestLocks;
             var randomChestLocks = Enumerable.Range(1, worldChestLockNames.Count).OrderBy(g => rng.Next()).Take(numChestLocks).ToList();
             foreach (int i in Enumerable.Range(1, worldChestLockNames.Count).ToList())
                 gridSettings[worldChestLockNames[i - 1]] = randomChestLocks.Contains(i);

@@ -239,8 +239,8 @@
     <Setting Name="GridWindowNumReports" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">13</Value>
     </Setting>
-    <Setting Name="GridWindowNumUnlocks" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">26</Value>
+    <Setting Name="GridWindowNumFirstVisitUnlocks" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">13</Value>
     </Setting>
     <Setting Name="UnmarkedColor" Type="System.Windows.Media.Color" Scope="User">
       <Value Profile="(Default)">#FF696969</Value>
@@ -418,6 +418,9 @@
     </Setting>
     <Setting Name="ObjectivePointsOrder" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="GridWindowNumNonFirstVisitUnlocks" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">13</Value>
     </Setting>
   </Settings>
 </SettingsFile>

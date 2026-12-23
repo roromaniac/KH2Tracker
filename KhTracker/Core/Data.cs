@@ -75,6 +75,8 @@ namespace KhTracker
         public List<Item> Reports = new List<Item>();
         public List<Item> TornPages = new List<Item>();
         public List<Item> VisitLocks = new List<Item>();
+        public List<Item> FirstVisitLocks = new List<Item>();
+        public List<Item> NonFirstVisitLocks = new List<Item>();
         public List<Item> ChestLocks = new List<Item>();
         public HashSet<string> enabledKeybladeLockingWorlds = new HashSet<string>();
         public Dictionary<string, Tuple<Item, Grid>> Items = new Dictionary<string, Tuple<Item, Grid>>();

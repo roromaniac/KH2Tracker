@@ -1032,13 +1032,13 @@ namespace KhTracker.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("26")]
-        public int GridWindowNumUnlocks {
+        [global::System.Configuration.DefaultSettingValueAttribute("13")]
+        public int GridWindowNumFirstVisitUnlocks {
             get {
-                return ((int)(this["GridWindowNumUnlocks"]));
+                return ((int)(this["GridWindowNumFirstVisitUnlocks"]));
             }
             set {
-                this["GridWindowNumUnlocks"] = value;
+                this["GridWindowNumFirstVisitUnlocks"] = value;
             }
         }
         
@@ -1747,6 +1747,18 @@ namespace KhTracker.Properties {
             }
             set {
                 this["ObjectivePointsOrder"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("13")]
+        public int GridWindowNumNonFirstVisitUnlocks {
+            get {
+                return ((int)(this["GridWindowNumNonFirstVisitUnlocks"]));
+            }
+            set {
+                this["GridWindowNumNonFirstVisitUnlocks"] = value;
             }
         }
     }
